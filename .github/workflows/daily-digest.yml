@@ -4,6 +4,8 @@ on:
   schedule:
     # 매일 07:00 KST (= 22:00 UTC 전날). GitHub 크론은 몇 분 늦게 시작될 수 있어요.
     - cron: "0 22 * * *"
+    # 08:30 KST 보충 실행: 아침에 AI 과부하로 못 요약한 소식을 오늘 다이제스트에 추가
+    - cron: "30 23 * * *"
   workflow_dispatch: {}
 
 concurrency:
@@ -13,10 +15,10 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm

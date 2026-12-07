@@ -78,18 +78,28 @@ async function main() {
   const selected = [...releases, ...others];
   console.log(`   릴리스 ${releases.length} + 그 외 ${others.length}`);
 
-  console.log("5. 헤드라인");
   const top = [...selected].sort(
     (a, b) =>
       Number(b.category === "frontend") - Number(a.category === "frontend") ||
       b.importance - a.importance,
   );
-  const head = await headline(
-    top.map((r) => ({ title: r.title, summary: r.summary, category: r.category, importance: r.importance })),
-  );
+
+  // 같은 날 두 번째(보충) 실행이면 헤드라인과 알림은 첫 실행 것을 유지합니다.
+  const { data: existing } = await db
+    .from("digests")
+    .select("headline,item_count")
+    .eq("date", today)
+    .maybeSingle();
+  const isFirstRun = !existing;
+
+  console.log(`5. 헤드라인${isFirstRun ? "" : " (보충 실행이라 건너뜀)"}`);
+  const head = isFirstRun
+    ? await headline(
+        top.map((r) => ({ title: r.title, summary: r.summary, category: r.category, importance: r.importance })),
+      )
+    : existing.headline;
 
   console.log("6. 저장");
-  const { data: existing } = await db.from("digests").select("item_count").eq("date", today).maybeSingle();
   const { error: dErr } = await db.from("digests").upsert({
     date: today,
     headline: head,
@@ -103,8 +113,8 @@ async function main() {
   console.log("7. 사이트 재검증");
   await revalidate();
 
-  console.log("8. 디스코드 알림");
-  await notifyDiscord(head, top);
+  console.log(`8. 디스코드 알림${isFirstRun ? "" : " (보충 실행이라 건너뜀)"}`);
+  if (isFirstRun) await notifyDiscord(head, top);
 
   console.log("✅ 완료");
 }
