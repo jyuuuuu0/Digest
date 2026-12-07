@@ -63,6 +63,70 @@ export async function getDigestDates(limit = 365): Promise<Digest[]> {
   return data ?? [];
 }
 
+export type ItemDetail = Item & { context: string | null };
+
+/** 상세: 한 번 저장된 소식은 바뀌지 않으므로 첫 방문 때 만들어 오래 캐시합니다. */
+export async function getItem(id: number): Promise<ItemDetail | null> {
+  "use cache";
+  cacheTag(`item-${id}`);
+  cacheLife("max");
+
+  const { data, error } = await supabase
+    .from("items")
+    .select(`${ITEM_COLUMNS},context`)
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw error;
+  return data as ItemDetail | null;
+}
+
+/** 관련 소식: 같은 출처(예: 같은 저장소의 지난 릴리스) 먼저, 모자라면 같은 분류로 채웁니다. */
+export async function getRelated(item: Item, limit = 5): Promise<Item[]> {
+  "use cache";
+  cacheTag("digest");
+  cacheLife("days");
+
+  const [{ data: sameSource }, { data: sameCategory }] = await Promise.all([
+    supabase
+      .from("items")
+      .select(ITEM_COLUMNS)
+      .eq("source", item.source)
+      .neq("id", item.id)
+      .order("digest_date", { ascending: false })
+      .limit(limit),
+    supabase
+      .from("items")
+      .select(ITEM_COLUMNS)
+      .eq("category", item.category)
+      .neq("id", item.id)
+      .order("digest_date", { ascending: false })
+      .order("importance", { ascending: false })
+      .limit(limit),
+  ]);
+
+  // 커뮤니티·트렌딩은 출처(Hacker News 등)가 같아도 주제가 달라서 같은 분류만 봅니다.
+  const bySource = item.kind === "release" || item.kind === "blog" ? (sameSource ?? []) : [];
+  const seen = new Set<number>();
+  return [...bySource, ...(sameCategory ?? [])]
+    .filter((i) => !seen.has(i.id) && seen.add(i.id))
+    .slice(0, limit) as Item[];
+}
+
+/** 빌드 때 미리 만들어 둘 최근 소식 id */
+export async function getRecentItemIds(limit = 30): Promise<number[]> {
+  "use cache";
+  cacheTag("digest");
+  cacheLife("days");
+
+  const { data } = await supabase
+    .from("items")
+    .select("id")
+    .order("digest_date", { ascending: false })
+    .order("importance", { ascending: false })
+    .limit(limit);
+  return (data ?? []).map((r) => r.id as number);
+}
+
 /** SSR: 검색어마다 결과가 다르므로 캐시하지 않습니다. */
 export async function searchItems(query: string): Promise<Item[]> {
   const q = query.trim().replace(/[%_,()]/g, " ");

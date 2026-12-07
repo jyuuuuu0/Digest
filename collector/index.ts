@@ -67,6 +67,7 @@ async function main() {
       importance: e.importance,
       score: c.score,
       published_at: c.published_at,
+      context: c.context || null,
     }));
 
   const releases = rows.filter((r) => r.kind === "release");

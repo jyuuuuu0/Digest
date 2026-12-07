@@ -32,12 +32,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children, modal }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`${display.variable} ${body.variable} antialiased`}>
       <body className="min-h-dvh">
         <SiteHeader />
         <main className="mx-auto w-full max-w-3xl px-5 pb-24 sm:px-8">{children}</main>
+        {modal}
       </body>
     </html>
   );
