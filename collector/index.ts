@@ -48,6 +48,8 @@ async function main() {
 
   console.log("3. AI 요약·분류");
   const enriched = await enrich(candidates);
+  console.log(`   요약 완료 ${enriched.size}/${candidates.length}`);
+  if (enriched.size === 0) throw new Error("AI 요약이 하나도 성공하지 못했어요. 나중에 다시 실행하세요.");
 
   console.log("4. 선별");
   const rows = candidates
