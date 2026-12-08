@@ -40,7 +40,7 @@ export function ItemRow({
           <Link
             href={`/item/${item.id}`}
             scroll={false}
-            className="decoration-cobalt decoration-2 underline-offset-4 hover:underline"
+            className="decoration-accent decoration-2 underline-offset-4 hover:underline"
           >
             {item.title}
           </Link>

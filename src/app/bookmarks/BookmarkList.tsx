@@ -12,7 +12,7 @@ export function BookmarkList() {
     return (
       <p className="text-muted">
         소식 옆의 책갈피 버튼을 누르면 여기에 모여요.{" "}
-        <Link href="/" className="text-cobalt underline underline-offset-4">
+        <Link href="/" className="text-accent-ink underline underline-offset-4">
           오늘의 소식 보기
         </Link>
       </p>

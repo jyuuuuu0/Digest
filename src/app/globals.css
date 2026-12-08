@@ -1,32 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #eef1f5;
-  --surface: #f8fafc;
-  --ink: #1c2433;
-  --muted: #5b6577;
-  --line: #d5dbe4;
-  --cobalt: #2f5bea;
-  --cobalt-soft: #dfe7fd;
-  --marker: #ffe777;
-  --k-community: #d6336c;
-  --k-blog: #0c8599;
-  --k-trending: #d98f00;
+  --paper: #ffffff;
+  --surface: #f6f5f3;
+  --ink: #141414;
+  --muted: #6b6b6b;
+  --line: #e7e5e2;
+  --accent: #ff5b14;
+  --accent-soft: #ffe8dc;
+  --accent-ink: #c2410c;
+  --marker: #ffd9c4;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #141a24;
-    --surface: #1a2130;
-    --ink: #e6ebf2;
-    --muted: #96a0b2;
-    --line: #2c3547;
-    --cobalt: #7d9bff;
-    --cobalt-soft: #24305a;
-    --marker: #5c5122;
-    --k-community: #f06595;
-    --k-blog: #3bc9db;
-    --k-trending: #fcc419;
+    --paper: #141414;
+    --surface: #1e1e1e;
+    --ink: #f2f0ed;
+    --muted: #9a9894;
+    --line: #2e2d2b;
+    --accent: #ff7a3d;
+    --accent-soft: #3a2416;
+    --accent-ink: #ff8f5c;
+    --marker: #5a2c14;
   }
 }
 
@@ -36,13 +32,10 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-cobalt: var(--cobalt);
-  --color-cobalt-soft: var(--cobalt-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
   --color-marker: var(--marker);
-  --color-k-release: var(--cobalt);
-  --color-k-community: var(--k-community);
-  --color-k-blog: var(--k-blog);
-  --color-k-trending: var(--k-trending);
   --font-sans: var(--nf-body), system-ui, sans-serif;
   --font-display: var(--nf-display), var(--nf-body), sans-serif;
 }
@@ -59,11 +52,11 @@ body {
 }
 
 ::selection {
-  background: var(--cobalt-soft);
+  background: var(--accent-soft);
 }
 
 :focus-visible {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }

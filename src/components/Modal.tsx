@@ -26,7 +26,7 @@ export function Modal({ children }: { children: React.ReactNode }) {
       onClick={(e) => {
         if (e.target === e.currentTarget) ref.current?.close();
       }}
-      className="m-0 mt-auto h-[92dvh] max-h-none w-full max-w-none overflow-y-auto rounded-t-2xl bg-paper p-0 text-ink backdrop:bg-[#1c2433]/45 sm:m-auto sm:h-auto sm:max-h-[86dvh] sm:max-w-2xl sm:rounded-2xl"
+      className="m-0 mt-auto h-[92dvh] max-h-none w-full max-w-none overflow-y-auto rounded-t-2xl bg-paper p-0 text-ink backdrop:bg-black/50 sm:m-auto sm:h-auto sm:max-h-[86dvh] sm:max-w-2xl sm:rounded-2xl"
     >
       <div className="sticky top-0 z-10 flex justify-end bg-paper/90 px-3 pt-3 backdrop-blur">
         <button

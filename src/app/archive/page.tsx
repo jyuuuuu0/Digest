@@ -27,7 +27,7 @@ export default async function ArchivePage() {
                   href={`/archive/${d.date}`}
                   className="group grid grid-cols-[5.5rem_1fr] gap-x-5 py-5 sm:grid-cols-[7rem_1fr]"
                 >
-                  <span className="font-display text-[2.25rem] leading-none font-extrabold tracking-tight group-hover:text-cobalt sm:text-[2.75rem]">
+                  <span className="font-display text-[2.25rem] leading-none font-extrabold tracking-tight group-hover:text-accent sm:text-[2.75rem]">
                     {month}.{String(day).padStart(2, "0")}
                   </span>
                   <span className="min-w-0">

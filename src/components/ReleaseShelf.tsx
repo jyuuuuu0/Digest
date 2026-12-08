@@ -22,10 +22,10 @@ export function ReleaseShelf({ items }: { items: Item[] }) {
               <Link
                 href={`/item/${item.id}`}
                 scroll={false}
-                className="group flex h-full flex-col rounded-xl border border-line bg-surface p-4 transition-colors hover:border-cobalt"
+                className="group flex h-full flex-col rounded-xl border border-line bg-surface p-4 transition-colors hover:border-accent"
               >
                 <span className="truncate text-[14px] font-bold">{repoName(item.source)}</span>
-                <span className="font-display mt-1 truncate text-[2rem] leading-none font-extrabold tracking-tight text-cobalt">
+                <span className="font-display mt-1 truncate text-[2rem] leading-none font-extrabold tracking-tight text-accent">
                   {version ?? item.title}
                 </span>
                 <span className="mt-3 line-clamp-3 text-[13.5px] leading-relaxed text-muted group-hover:text-ink">

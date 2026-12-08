@@ -15,8 +15,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#eef1f5",
-          color: "#1c2433",
+          background: "#ffffff",
+          color: "#141414",
         }}
       >
         <div style={{ fontSize: 44, fontWeight: 800 }}>Digest</div>
@@ -24,11 +24,11 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 96, fontWeight: 800, letterSpacing: -4, lineHeight: 1 }}>
             Every morning, 7:00
           </div>
-          <div style={{ marginTop: 28, fontSize: 36, color: "#5b6577" }}>
+          <div style={{ marginTop: 28, fontSize: 36, color: "#6b6b6b" }}>
             Releases, community buzz, tech blogs and trending repos, summarized.
           </div>
         </div>
-        <div style={{ height: 10, width: 160, background: "#2f5bea" }} />
+        <div style={{ height: 10, width: 160, background: "#ff5b14" }} />
       </div>
     ),
     size,

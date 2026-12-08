@@ -59,7 +59,7 @@ export function DigestView({ items, masthead }: { items: Item[]; masthead: React
                       className={`col-span-2 h-1 rounded-full ${active ? "bg-paper/25" : "bg-line"}`}
                     >
                       <span
-                        className={`block h-full rounded-full ${active ? "bg-paper" : "bg-cobalt/70"}`}
+                        className={`block h-full rounded-full ${active ? "bg-paper" : "bg-accent/70"}`}
                         style={{ width: `${(o.count / Math.max(items.length, 1)) * 100}%` }}
                       />
                     </span>

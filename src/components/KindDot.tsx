@@ -1,16 +1,9 @@
 import { KIND_LABEL, type Kind } from "@/lib/types";
 
-const DOT: Record<Kind, string> = {
-  release: "bg-k-release",
-  community: "bg-k-community",
-  blog: "bg-k-blog",
-  trending: "bg-k-trending",
-};
-
+/** 소식 종류. 릴리스만 포인트 색으로 강조하고 나머지는 차분하게 둡니다. */
 export function KindTag({ kind }: { kind: Kind }) {
   return (
-    <span className="inline-flex items-center gap-1.5 font-medium text-ink">
-      <span aria-hidden="true" className={`size-2 rounded-[3px] ${DOT[kind]}`} />
+    <span className={kind === "release" ? "font-bold text-accent-ink" : "font-medium text-ink"}>
       {KIND_LABEL[kind]}
     </span>
   );

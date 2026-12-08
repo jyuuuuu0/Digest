@@ -51,7 +51,7 @@ export async function ItemDetailView({
       {version && (
         <p className="mt-5 flex items-baseline gap-3">
           <span className="text-lg font-bold">{repoName(item.source)}</span>
-          <span className="font-display text-5xl leading-none font-extrabold tracking-tight text-cobalt sm:text-6xl">
+          <span className="font-display text-5xl leading-none font-extrabold tracking-tight text-accent sm:text-6xl">
             {version}
           </span>
         </p>
@@ -75,7 +75,7 @@ export async function ItemDetailView({
         href={item.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-2.5 font-medium text-paper transition-colors hover:bg-cobalt"
+        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-2.5 font-medium text-paper transition-colors hover:bg-accent-ink"
       >
         원문 열기
         <span className="text-sm opacity-80">{hostOf(item.url)}</span>
@@ -101,7 +101,7 @@ export async function ItemDetailView({
             {related.map((r) => (
               <li key={r.id} className="border-b border-line">
                 <Link href={`/item/${r.id}`} className="group block py-3">
-                  <span className="font-medium group-hover:text-cobalt">{r.title}</span>
+                  <span className="font-medium group-hover:text-accent">{r.title}</span>
                   <span className="mt-0.5 block text-[13px] text-muted">
                     {r.source}, {formatKoreanDate(r.digest_date)}
                   </span>

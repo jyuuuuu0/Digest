@@ -33,11 +33,11 @@ function SearchForm({ defaultValue = "" }: { defaultValue?: string }) {
         type="search"
         defaultValue={defaultValue}
         placeholder="예: Next.js, Vite, 번들러"
-        className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-4 py-2.5 placeholder:text-muted focus:border-cobalt focus:outline-none"
+        className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-4 py-2.5 placeholder:text-muted focus:border-accent focus:outline-none"
       />
       <button
         type="submit"
-        className="rounded-lg bg-cobalt px-5 py-2.5 font-medium text-paper hover:opacity-90"
+        className="rounded-lg bg-ink px-5 py-2.5 font-medium text-paper transition-colors hover:bg-accent-ink"
       >
         검색
       </button>

@@ -14,14 +14,14 @@ export function Masthead({ digest, label }: { digest: Digest; label?: string }) 
         </span>
         <span aria-hidden="true">
           {month}
-          <span className="text-cobalt">.</span>
+          <span className="text-accent">.</span>
           {String(day).padStart(2, "0")}
         </span>
       </h1>
       <ul className="mt-7 max-w-[60ch] space-y-2.5 text-[15px] leading-relaxed">
         {lines.map((line) => (
           <li key={line} className="flex gap-3">
-            <span aria-hidden="true" className="mt-[0.75em] h-0.5 w-3 shrink-0 rounded-full bg-cobalt" />
+            <span aria-hidden="true" className="mt-[0.75em] h-0.5 w-3 shrink-0 rounded-full bg-accent" />
             <span>{line.replace(/^[-•*]\s*/, "")}</span>
           </li>
         ))}
