@@ -70,11 +70,21 @@ async function main() {
       context: c.context || null,
     }));
 
+  // 같은 날 두 번째(보충) 실행이면 헤드라인과 알림은 첫 실행 것을 유지합니다.
+  const { data: existing } = await db
+    .from("digests")
+    .select("headline,item_count")
+    .eq("date", today)
+    .maybeSingle();
+  const isFirstRun = !existing;
+  // 보충 실행은 하루 상한(DAILY_MAX)에서 이미 저장한 만큼을 뺀 자리만 채웁니다.
+  const room = Math.max(0, DAILY_MAX - (existing?.item_count ?? 0));
+
   const releases = rows.filter((r) => r.kind === "release");
   const others = rows
     .filter((r) => r.kind !== "release" && r.importance >= 2)
     .sort((a, b) => b.importance - a.importance || (b.score ?? 0) - (a.score ?? 0))
-    .slice(0, DAILY_MAX);
+    .slice(0, room);
   const selected = [...releases, ...others];
   console.log(`   릴리스 ${releases.length} + 그 외 ${others.length}`);
 
@@ -84,13 +94,6 @@ async function main() {
       b.importance - a.importance,
   );
 
-  // 같은 날 두 번째(보충) 실행이면 헤드라인과 알림은 첫 실행 것을 유지합니다.
-  const { data: existing } = await db
-    .from("digests")
-    .select("headline,item_count")
-    .eq("date", today)
-    .maybeSingle();
-  const isFirstRun = !existing;
 
   console.log(`5. 헤드라인${isFirstRun ? "" : " (보충 실행이라 건너뜀)"}`);
   const head = isFirstRun
