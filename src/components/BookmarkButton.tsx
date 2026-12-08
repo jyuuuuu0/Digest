@@ -14,8 +14,8 @@ export function BookmarkButton({ item }: { item: Item }) {
       aria-pressed={saved}
       aria-label={saved ? `북마크에서 빼기: ${item.title}` : `북마크에 저장: ${item.title}`}
       title={saved ? "북마크에서 빼기" : "나중에 읽기"}
-      className={`mt-6 grid size-9 place-items-center rounded-full transition-colors ${
-        saved ? "text-cobalt" : "text-line hover:text-muted"
+      className={`grid size-9 place-items-center rounded-full transition-colors ${
+        saved ? "text-cobalt" : "text-muted/50 hover:text-ink"
       }`}
     >
       <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">

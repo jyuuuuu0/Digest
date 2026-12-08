@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function BookmarksPage() {
   return (
-    <div className="pt-10 sm:pt-16">
+    <div className="max-w-3xl pt-10 sm:pt-16">
       <h1 className="font-display mb-6 text-5xl font-extrabold tracking-tight">북마크</h1>
       <BookmarkList />
     </div>

@@ -34,9 +34,9 @@ export default async function ArchiveDatePage({ params }: PageProps<"/archive/[d
   if (!data) notFound();
 
   return (
-    <>
-      <Masthead digest={data.digest} label={`${date.slice(0, 4)}년의 다이제스트`} />
-      <DigestView items={data.items} />
-    </>
+    <DigestView
+      items={data.items}
+      masthead={<Masthead digest={data.digest} label={`${date.slice(0, 4)}년, 지난 다이제스트`} />}
+    />
   );
 }

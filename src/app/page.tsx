@@ -9,7 +9,7 @@ export default async function TodayPage() {
 
   if (!data) {
     return (
-      <div className="pt-16">
+      <div className="max-w-2xl pt-16">
         <h1 className="font-display text-4xl font-extrabold">아직 모인 소식이 없어요</h1>
         <p className="mt-4 text-muted">
           수집 작업이 처음 실행되면 여기에 오늘의 다이제스트가 나타나요. GitHub Actions에서
@@ -20,9 +20,6 @@ export default async function TodayPage() {
   }
 
   return (
-    <>
-      <Masthead digest={data.digest} />
-      <DigestView items={data.items} />
-    </>
+    <DigestView items={data.items} masthead={<Masthead digest={data.digest} />} />
   );
 }

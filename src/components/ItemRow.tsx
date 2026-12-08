@@ -1,22 +1,42 @@
 import Link from "next/link";
-import { categoryLabel, KIND_LABEL, type Item } from "@/lib/types";
+import { categoryLabel, type Item } from "@/lib/types";
 import { BookmarkButton } from "./BookmarkButton";
+import { KindTag } from "./KindDot";
 
-export function ItemRow({ item, showDate = false }: { item: Item; showDate?: boolean }) {
-  const isRelease = item.kind === "release";
+function scoreText(item: Item) {
+  if (item.score == null) return null;
+  if (item.kind === "community") return `${item.score}점`;
+  if (item.kind === "trending") return `오늘 ★${item.score}`;
+  return null;
+}
+
+export function ItemRow({
+  item,
+  showDate = false,
+  showCategory = false,
+}: {
+  item: Item;
+  showDate?: boolean;
+  showCategory?: boolean;
+}) {
+  const major = item.importance >= 4;
+  const score = scoreText(item);
+
   return (
-    <article className="group relative grid grid-cols-[1fr_auto] gap-x-4 border-t border-line py-5">
+    <article className="grid grid-cols-[1fr_auto] gap-x-3 border-t border-line py-6 first:border-t-0">
       <div className="min-w-0">
-        <p className="mb-1 flex flex-wrap gap-x-3 text-[13px] text-muted">
-          <span className={isRelease ? "font-medium text-cobalt" : undefined}>
-            {KIND_LABEL[item.kind]}
-          </span>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
+          <KindTag kind={item.kind} />
           <span>{item.source}</span>
-          {item.score != null && item.kind === "community" && <span>{item.score}점</span>}
-          <span>{categoryLabel(item.category)}</span>
+          {score && <span>{score}</span>}
+          {showCategory && <span>{categoryLabel(item.category)}</span>}
           {showDate && <span>{item.digest_date}</span>}
         </p>
-        <h3 className="text-[17px] leading-snug font-bold">
+        <h3
+          className={`mt-2 leading-snug font-bold tracking-[-0.01em] ${
+            major ? "text-[20px] sm:text-[22px]" : "text-[17px]"
+          }`}
+        >
           <Link
             href={`/item/${item.id}`}
             scroll={false}
@@ -25,14 +45,16 @@ export function ItemRow({ item, showDate = false }: { item: Item; showDate?: boo
             {item.title}
           </Link>
         </h3>
-        <p className="mt-2 max-w-[62ch] text-[15px]">{item.summary}</p>
+        <p className="mt-2 line-clamp-3 max-w-[64ch] text-[15px] leading-relaxed">{item.summary}</p>
         {item.why && (
-          <p className="mt-2 max-w-[62ch] border-l-2 border-cobalt pl-3 text-[14px] text-muted">
-            {item.why}
+          <p className="mt-3 max-w-[64ch] text-[14px] leading-relaxed">
+            <span className="marker">{item.why}</span>
           </p>
         )}
       </div>
-      <BookmarkButton item={item} />
+      <div className="-mt-1.5">
+        <BookmarkButton item={item} />
+      </div>
     </article>
   );
 }

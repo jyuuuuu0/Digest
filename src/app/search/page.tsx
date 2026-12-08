@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 // 결과 부분만 Suspense 경계 안에서 요청마다 서버에서 렌더링됩니다.
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
-    <div className="pt-10 sm:pt-16">
+    <div className="max-w-3xl pt-10 sm:pt-16">
       <h1 className="font-display mb-6 text-5xl font-extrabold tracking-tight">검색</h1>
       <Suspense fallback={<SearchForm />}>
         <Results searchParams={searchParams} />

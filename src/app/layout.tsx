@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Sans_KR } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
@@ -35,9 +36,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children, modal }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`${display.variable} ${body.variable} antialiased`}>
-      <body className="min-h-dvh">
+      <body className="flex min-h-dvh flex-col">
         <SiteHeader />
-        <main className="mx-auto w-full max-w-3xl px-5 pb-24 sm:px-8">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-24 sm:px-8">{children}</main>
+        <SiteFooter />
         {modal}
       </body>
     </html>

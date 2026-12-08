@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/item/[id]">): Pro
 
 export default function ItemPage({ params }: PageProps<"/item/[id]">) {
   return (
-    <div className="pt-10 sm:pt-16">
+    <div className="max-w-3xl pt-10 sm:pt-16">
       <Suspense fallback={<DetailSkeleton />}>
         <ItemContent params={params} />
       </Suspense>
